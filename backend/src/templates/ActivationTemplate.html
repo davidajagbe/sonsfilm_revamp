@@ -1,0 +1,62 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Activate your account</title>
+    <style>
+      body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background:#f6f9fc; margin:0; padding:0 }
+      .container { max-width:600px; margin:32px auto; background:#fff; border-radius:8px; box-shadow:0 6px 18px rgba(0,0,0,0.08); overflow:hidden }
+      .header { background:linear-gradient(90deg,#0ea5a4,#06b6d4); padding:20px; color:#fff }
+      .brand { font-weight:700; font-size:20px }
+      .content { padding:24px; color:#0f172a }
+      .lead { font-size:16px; margin-bottom:12px }
+      .card { background:#f8fafc; padding:16px; border-radius:6px; margin:12px 0 }
+      .token { font-family:monospace; display:inline-block; padding:8px 12px; background:#07123b; color:#fff; border-radius:6px; letter-spacing:1px }
+      .muted { color:#667085; font-size:13px }
+      .cta { display:inline-block; margin-top:12px; background:#06b6d4; color:#fff; padding:10px 16px; border-radius:6px; text-decoration:none }
+      .small { font-size:12px }
+      .footer { background:#f8fafc; padding:16px; text-align:center; color:#94a3b8; font-size:12px }
+      .slip { margin-top:8px }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <div class="brand">SONSFILM</div>
+      </div>
+      <div class="content">
+        <p class="lead">Hi {{userName}},</p>
+
+        <p>Thanks for registering. To finish activating your account and complete your membership payment, use the activation token below:</p>
+
+        <div class="card">
+          <div style="display:flex; align-items:center; justify-content:space-between">
+            <div>
+              <div class="muted small">Activation token</div>
+              <div style="margin-top:8px"><span class="token">{{activationToken}}</span></div>
+            </div>
+            <div style="text-align:right">
+              <div class="muted small">Amount</div>
+              <div style="font-weight:700; margin-top:8px">{{amount}}</div>
+            </div>
+          </div>
+
+          {{#if slipUrl}}
+          <div class="slip">
+            <div class="muted small">Uploaded payment slip</div>
+            <div style="margin-top:8px"><a href="{{slipUrl}}">View uploaded slip</a></div>
+          </div>
+          {{/if}}
+        </div>
+
+        <p class="muted small">Paste the token into the app to activate your account. The token expires shortly for security.</p>
+
+        <p>If you didn't request this, ignore this email.</p>
+
+        <p style="margin-top:18px">Thanks,<br/>The SONSFILM Team</p>
+      </div>
+      <div class="footer">Need help? Reply to this email or contact support.</div>
+    </div>
+  </body>
+</html>

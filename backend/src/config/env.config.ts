@@ -1,0 +1,21 @@
+import { cleanEnv, port, str } from "envalid";
+
+export const env = cleanEnv(Bun.env, {
+  MONGODB_URI: str(),
+  BREVO_EMAIL: str(),
+  BREVO_PASSWORD: str(),
+  BREVO_SMTP_PORT: port(),
+  BREVO_SMTP_HOST: str(),
+  ACCESS_TOKEN_SECRET:str(),
+  NODE_ENV: str({
+    choices: ["development", "production", "test"],
+  }),
+  PORT: port(),
+  JWT_SECRET: str(),
+  JWT_EXPIRES: str(),
+  CORS_ORIGIN: str(),
+  CLIENT_BASE_URL: str(),
+  CLOUDINARY_NAME: str(),
+  CLOUDINARY_API_KEY: str(),
+  CLOUDINARY_API_SECRET: str(),
+});

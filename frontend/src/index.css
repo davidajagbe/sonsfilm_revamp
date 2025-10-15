@@ -1,0 +1,28 @@
+@import 'tailwindcss';
+
+html,
+#root,
+body {
+  @apply bg-[#e3fac7];
+}
+:root{
+    --primary:#4B5320;
+}
+.navlinks{
+    @apply text-white font-bold
+}
+.mobile-navlinks{
+    @apply text-[#4B5320] font-bold
+}
+@theme inline{
+    --primary-color:var(--primary); 
+}
+/* Fix autofill / edited input background */
+input:-webkit-autofill,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0px 1000px white inset !important; /* match white or gray */
+  -webkit-text-fill-color: #4B5320 !important; /* your theme text color */
+  transition: background-color 5000s ease-in-out 0s;
+}
